@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c2410c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>دفترچهٔ تمرین بسکتبال</title>
+<style>
+:root{--o:#ea580c;--hi:#fff1e6;--bd:#e5e7eb;--tx:#1f2937;--mu:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#f8fafc;color:var(--tx);line-height:1.8;font-size:14px}
+header{background:linear-gradient(135deg,#c2410c,#ea580c);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:20px}#dbst{font-size:12px;opacity:.95}
+nav{display:flex;gap:6px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--bd);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav button{border-radius:20px;padding:6px 18px}nav button.on{background:var(--o);color:#fff;border-color:var(--o)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--o)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+input,select,textarea,button{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=range]{padding:0;accent-color:var(--o)}input[type=checkbox]{width:auto}
+button{cursor:pointer}button:hover{background:var(--hi)}
+.pri{background:var(--o);color:#fff;border-color:var(--o)}.pri:hover{background:#c2410c}
+.dng{color:#b91c1c}
+.row{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;align-items:center}
+.dr .n{flex:2 1 150px}.dr .no{flex:3 1 170px}.dr .m,.dr .ma,.dr .at{width:78px}
+.tp .t{flex:1 1 250px}
+.chk{flex-direction:row;align-items:center;gap:5px;color:var(--tx);font-size:13px;border:1px solid var(--bd);border-radius:20px;padding:2px 12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.k{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 14px}.k b{display:block;font-size:22px;color:var(--o)}.k span{font-size:12px;color:var(--mu)}
+.up{color:#15803d}.dn{color:#b91c1c}
+.it{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer;background:#fff}.it:hover{background:var(--hi)}
+.it small,.mu{color:var(--mu);font-size:12px}
+.tag{display:inline-block;background:var(--hi);color:#c2410c;border-radius:20px;padding:0 10px;font-size:12px;margin-inline-end:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar span{width:150px;font-size:13px}.bar i{display:block;height:14px;background:var(--o);border-radius:7px}.bar b{font-size:12px}
+canvas{width:100%;height:230px;display:block}
+.lg span{margin-inline-end:14px;font-size:12px}.lg i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-inline-end:4px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:20}
+#modal>div{background:#fff;border-radius:16px;max-width:760px;width:100%;padding:20px}
+.flash{background:var(--hi);border:2px solid var(--o);border-radius:16px;padding:22px;font-size:20px;text-align:center}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 18px;border-radius:8px;display:none;z-index:30}
+.sec{display:none}.sec.on{display:block}
+.ph{display:flex;align-items:center;gap:10px}.pic{width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#fff3;object-fit:cover;display:block}.pw{text-align:center;font-size:10px;cursor:pointer;flex-direction:row;color:#fff;gap:0}.pw span{display:block}
+.tt{text-align:center;flex:1;min-width:140px}.tt small{display:block;font-size:12px;opacity:.9}
+@media(max-width:520px){.pic{width:48px;height:48px}h1{font-size:16px}main{padding:10px}}
+@media print{nav,.noprint,#dbst,.pw input{display:none!important}body{background:#fff}header{background:#fff!important;color:#000!important;border-bottom:2px solid #ea580c}.pic{border-color:#ea580c}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><label class="pw"><img class="pic" id="ph1" alt=""><span>استفان کری</span><input type="file" accept="image/*" data-p="1" hidden></label>
+<div class="tt"><h1>🏀 دفترچهٔ تمرین بسکتبال</h1><small id="pn"></small><span id="dbst"></span></div>
+<label class="pw"><img class="pic" id="ph2" alt=""><span>خانم ویلسون</span><input type="file" accept="image/*" data-p="2" hidden></label></header>
+<nav id="nav"></nav>
+<main>
+<section class="sec" id="p_new"></section>
+<section class="sec" id="p_list">
+  <div class="card"><div class="g">
+    <label>جستجو<input id="q" placeholder="نام تمرین، نکته، یادداشت..."></label>
+    <label>از تاریخ<input id="qa" type="date"></label><label>تا تاریخ<input id="qb" type="date"></label>
+    <label>نوع<select id="qt"></select></label></div></div>
+  <div id="list"></div>
+</section>
+<section class="sec" id="p_tips">
+  <div class="card"><div class="g">
+    <label>جستجو<input id="tq" placeholder="در نکته‌ها..."></label>
+    <label>موضوع<select id="tt"></select></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="ts"> فقط ⭐ مهم‌ها</label>
+    <button id="rnd" class="pri" style="align-self:end">🎲 مرور تصادفی یک نکته</button></div>
+    <div id="flash" style="margin-top:12px"></div></div>
+  <div class="card"><h2>تمرین خانگی انجام‌نشده</h2><div id="pend"></div></div>
+  <div id="tl"></div>
+</section>
+<section class="sec" id="p_rep">
+  <div class="card noprint"><div class="row">
+    <button data-k="week">هفتگی</button><button data-k="month">ماهانه</button><button data-k="custom">بازهٔ دلخواه</button>
+    <button id="rp">◀ قبلی</button><button id="rn">بعدی ▶</button>
+    <span id="cust" style="display:none"><input id="ra" type="date"> تا <input id="rb" type="date"></span>
+    <button onclick="print()">🖨 چاپ / PDF</button></div></div>
+  <div id="rep"></div>
+</section>
+<section class="sec" id="p_db">
+  <div class="card"><h2>بازیکن و عکس‌ها</h2><div class="g"><label>نام بازیکن (در گزارش چاپی می‌آید)<input id="pname"></label></div>
+    <p class="mu">برای گذاشتن عکس استفان کری و خانم ویلسون، روی دایرهٔ بالای صفحه بزنید و عکس را از گالری انتخاب کنید.</p></div>
+  <div class="card"><h2>ذخیره‌سازی</h2>
+    <p class="mu">همهٔ اطلاعات روی همین گوشی ذخیره می‌شود و بدون اینترنت کار می‌کند. چون پاک‌کردن اطلاعات مرورگر یا حذف برنامه می‌تواند همه‌چیز را پاک کند، هر هفته یک «نسخهٔ پشتیبان» بگیرید و در گالری/Drive/تلگرام نگه دارید.</p><p id="fst"></p></div>
+  <div class="card"><h2>پشتیبان و خروجی</h2><div class="row">
+    <button class="pri" id="bk">⬇ نسخهٔ پشتیبان (JSON)</button>
+    <label class="chk" style="cursor:pointer">⬆ بازیابی از فایل JSON<input type="file" id="rs" accept=".json,application/json" style="display:none"></label>
+    <button id="c1">⬇ CSV جلسه‌ها</button><button id="c2">⬇ CSV تمرین‌ها</button></div></div>
+</section>
+</main>
+<div id="modal"><div id="mb"></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=(n,d=1)=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>v===''||v==null?null:+v;
+const sum=a=>a.reduce((p,c)=>p+(c||0),0);
+const avg=a=>{a=a.filter(x=>x!=null);return a.length?sum(a)/a.length:null};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dt=s=>new Date(s+'T12:00:00');
+const jd=(s,o)=>dt(s).toLocaleDateString('fa-IR',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const pj=d=>{const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const g=t=>+p.find(x=>x.type===t).value;return[g('year'),g('month'),g('day')]};
+const CATS=['شوت','دریبل','پاس','دفاع','فوت‌ورک و حرکت بدون توپ','بازی و سناریو','بدنسازی و آمادگی','کشش و ریکاوری','سایر'];
+const TAGS=['شوت','دریبل','پاس','دفاع','فوت‌ورک','تاکتیک','ذهنی','بدنی','سایر'];
+const TYPES=['تمرین باشگاه','تمرین شخصی','مسابقه دوستانه','مسابقه رسمی','اردو یا کلاس ویژه'];
+const WC=['دویدن آرام','کشش پویا','دریبل درجا','شوت نزدیک','پرش و پلایومتریک','تمرین با توپ','تمرین مچ و زانو'];
+const IDS=['date','time','dur','type','place','coach','sleep','energy','pain','painNote','wmin','wnotes','eff','focus','perf','rpe','good','improve','ask','home','next','cool','water','notes'];
+const NUMS=['dur','sleep','energy','wmin','eff','focus','perf','rpe'];
+
+/* ---------- دیتابیس: حافظهٔ خود گوشی (localStorage) ---------- */
+let S=[],editing=null;
+const KEY='bball.v1';
+const rd=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){try{return JSON.parse(localStorage.getItem(KEY+'.prev')||'[]')}catch(x){return[]}}};
+function wr(a){const cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(KEY+'.prev',cur);localStorage.setItem(KEY,JSON.stringify(a))}
+const getAll=async()=>rd(),put=async s=>{const a=rd(),i=a.findIndex(x=>x.id===s.id);if(i>=0)a[i]=s;else a.push(s);wr(a)},del=async id=>wr(rd().filter(x=>x.id!==id));
+async function load(){S=(await getAll()).sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''));renderList();renderTips();renderRep();info()}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)}
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+const dump=()=>JSON.stringify({app:'bball',v:1,saved:new Date().toISOString(),sessions:S},null,1);
+
+function info(){const n=(localStorage.getItem(KEY)||'').length;$('#dbst').textContent='🗄 '+fa(S.length)+' جلسه روی این گوشی';
+  $('#fst').innerHTML='تعداد جلسه‌ها: <b>'+fa(S.length)+'</b> · حجم تقریبی: '+fa(n/1024,0)+' کیلوبایت'}
+async function readFile(f){const d=JSON.parse(await f.text());const a=rd();let n=0;(d.sessions||[]).forEach(s=>{if(!s||!s.id||!/^\d{4}-\d{2}-\d{2}$/.test(s.date))return;const i=a.findIndex(x=>x.id===s.id);if(i>=0)a[i]=s;else a.push(s);n++});if(n)wr(a);await load();return n}
+$('#bk').onclick=()=>{dl('basketball-backup-'+iso(new Date())+'.json',new Blob([dump()],{type:'application/json'}));localStorage.setItem('bball.lastbk',iso(new Date()))};
+$('#rs').onchange=async e=>{try{toast(fa(await readFile(e.target.files[0]))+' جلسه وارد شد');e.target.value=''}catch(x){toast('فایل معتبر نیست')}};
+/* عکس‌ها و نام */
+function setPh(){[1,2].forEach(i=>{$('#ph'+i).src=localStorage.getItem('bball.ph'+i)||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fed7aa"/><text x="32" y="42" font-size="30" text-anchor="middle">🏀</text></svg>')});
+  const n=localStorage.getItem('bball.name')||'';$('#pn').textContent=n?'بازیکن: '+n:'';$('#pname').value=n}
+$$('input[data-p]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height),z=240;c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);try{localStorage.setItem('bball.ph'+inp.dataset.p,c.toDataURL('image/jpeg',.82))}catch(x){toast('عکس ذخیره نشد')}setPh()};im.src=URL.createObjectURL(f);e.target.value=''});
+$('#pname').oninput=e=>{localStorage.setItem('bball.name',e.target.value);setPh()};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const csv=r=>'\ufeff'+r.map(x=>x.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+$('#c1').onclick=()=>dl('sessions.csv',new Blob([csv([['تاریخ','نوع','مدت','تلاش','تمرکز','عملکرد','RPE','خواب','انرژی','تعداد نکته'],...S.map(s=>[s.date,s.type,s.dur,s.eff,s.focus,s.perf,s.rpe,s.sleep,s.energy,(s.tips||[]).length])])],{type:'text/csv'}));
+$('#c2').onclick=()=>dl('drills.csv',new Blob([csv([['تاریخ','دسته','تمرین','دقیقه','گل','تلاش','یادداشت'],...S.flatMap(s=>(s.drills||[]).map(d=>[s.date,d.cat,d.name,d.min,d.made,d.att,d.notes]))])],{type:'text/csv'}));
+
+/* ---------- فرم ثبت جلسه ---------- */
+const fld=(id,l,t='text',x='')=>`<label>${l}<input id="f_${id}" type="${t}" ${x}></label>`;
+const ta=(id,l)=>`<label>${l}<textarea id="f_${id}" rows="2"></textarea></label>`;
+const rg=(id,l,mx)=>`<label>${l}: <output>${mx>5?5:3}</output><input id="f_${id}" type="range" min="1" max="${mx}" value="${mx>5?5:3}" oninput="this.previousElementSibling.value=this.value"></label>`;
+const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+$('#p_new').innerHTML=`
+<div class="card"><h2>۱) کلیات جلسه <small id="jd1" class="mu"></small></h2><div class="g">${fld('date','تاریخ','date')}${fld('time','ساعت شروع','time')}${fld('dur','مدت (دقیقه)','number','min=0')}
+<label>نوع<select id="f_type">${opt(TYPES)}</select></label>${fld('place','محل / سالن')}${fld('coach','مربی')}</div></div>
+<div class="card"><h2>۲) وضعیت قبل از تمرین</h2><div class="g">${fld('sleep','خواب دیشب (ساعت)','number','min=0 step=0.5')}${rg('energy','سطح انرژی (۱ تا ۵)',5)}
+<label>درد یا آسیب<select id="f_pain">${opt(['ندارد','خفیف','متوسط','شدید'])}</select></label>${fld('painNote','کجا / توضیح درد')}</div></div>
+<div class="card"><h2>۳) گرم‌کردن</h2><div class="row">${WC.map(w=>`<label class="chk"><input type="checkbox" class="wc" value="${w}">${w}</label>`).join('')}</div>
+<div class="g">${fld('wmin','مدت گرم‌کردن (دقیقه)','number','min=0')}${ta('wnotes','نحوهٔ گرم‌کردن (توضیح)')}</div></div>
+<div class="card"><h2>۴) تمرین‌ها</h2><p class="mu">برای هر تمرین دسته، نام، دقیقه و در صورت شوت، تعداد گل و تلاش را بنویسید.</p><div id="drills"></div><button type="button" onclick="drillRow()">+ افزودن تمرین</button></div>
+<div class="card"><h2>۵) نکته‌های مربی</h2><div id="tips"></div><button type="button" onclick="tipRow()">+ افزودن نکته</button></div>
+<div class="card"><h2>۶) ارزیابی خودم</h2><div class="g">${rg('eff','تلاش',5)}${rg('focus','تمرکز',5)}${rg('perf','عملکرد',5)}${rg('rpe','سختی تمرین (۱ تا ۱۰)',10)}</div></div>
+<div class="card"><h2>۷) جمع‌بندی</h2><div class="g">${ta('good','چه چیزی خوب بود؟')}${ta('improve','چه چیزی باید بهتر شود؟')}${ta('ask','سؤال برای مربی')}
+${ta('home','تمرین خانگی / تکلیف')}<label class="chk" style="align-self:end"><input type="checkbox" id="f_homeDone"> تمرین خانگی انجام شد</label>${ta('next','هدف جلسهٔ بعد')}${ta('cool','سردکردن و کشش')}${ta('water','آب و تغذیه')}${ta('notes','یادداشت دیگر')}</div></div>
+<div class="row"><button class="pri" id="sv">💾 ذخیرهٔ جلسه</button><button id="cl">پاک‌کردن فرم</button><span id="em" class="mu"></span></div>`;
+const jdl=()=>{$('#jd1').textContent=$('#f_date').value?'— '+jd($('#f_date').value):''};
+$('#f_date').oninput=jdl;
+function drillRow(d={}){const r=document.createElement('div');r.className='row dr';
+  r.innerHTML=`<select class="c">${CATS.map(c=>`<option${d.cat===c?' selected':''}>${c}</option>`).join('')}</select><input class="n" placeholder="نام تمرین" value="${esc(d.name)}"><input class="m" type="number" min="0" placeholder="دقیقه" value="${d.min??''}"><input class="ma" type="number" min="0" placeholder="گل" value="${d.made??''}"><input class="at" type="number" min="0" placeholder="تلاش" value="${d.att??''}"><input class="no" placeholder="یادداشت" value="${esc(d.notes)}"><button type="button" class="dng" onclick="this.parentNode.remove()">✕</button>`;$('#drills').append(r)}
+function tipRow(t={}){const r=document.createElement('div');r.className='row tp';
+  r.innerHTML=`<input class="t" placeholder="نکتهٔ مربی..." value="${esc(t.text)}"><select class="g2">${TAGS.map(c=>`<option${t.tag===c?' selected':''}>${c}</option>`).join('')}</select><label class="chk"><input type="checkbox" class="s"${t.star?' checked':''}>⭐ مهم</label><button type="button" class="dng" onclick="this.parentNode.remove()">✕</button>`;$('#tips').append(r)}
+function readForm(){
+  const s={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:editing?(S.find(x=>x.id===editing)||{}).created:Date.now()};
+  IDS.forEach(k=>{const v=$('#f_'+k).value;s[k]=NUMS.includes(k)?num(v):v});
+  s.homeDone=$('#f_homeDone').checked;s.warm=$$('.wc:checked').map(c=>c.value);
+  s.drills=$$('#drills .dr').map(r=>({cat:r.querySelector('.c').value,name:r.querySelector('.n').value.trim(),min:num(r.querySelector('.m').value),made:num(r.querySelector('.ma').value),att:num(r.querySelector('.at').value),notes:r.querySelector('.no').value.trim()})).filter(d=>d.name||d.min||d.att);
+  s.tips=$$('#tips .tp').map(r=>({text:r.querySelector('.t').value.trim(),tag:r.querySelector('.g2').value,star:r.querySelector('.s').checked})).filter(t=>t.text);
+  return s}
+function clearForm(){editing=null;IDS.forEach(k=>{const e=$('#f_'+k);if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type==='range'){e.value=e.max>5?5:3;e.previousElementSibling.value=e.value}else e.value=''});
+  $('#f_date').value=iso(new Date());$('#f_homeDone').checked=false;$$('.wc').forEach(c=>c.checked=false);$('#drills').innerHTML='';$('#tips').innerHTML='';drillRow();tipRow();$('#em').textContent='';jdl()}
+function fill(s){clearForm();editing=s.id;IDS.forEach(k=>{const e=$('#f_'+k);if(s[k]!=null)e.value=s[k];if(e.type==='range')e.previousElementSibling.value=e.value});
+  $('#f_homeDone').checked=!!s.homeDone;$$('.wc').forEach(c=>c.checked=(s.warm||[]).includes(c.value));
+  $('#drills').innerHTML='';(s.drills||[]).forEach(drillRow);$('#tips').innerHTML='';(s.tips||[]).forEach(tipRow);$('#em').textContent='در حال ویرایش جلسهٔ '+jd(s.date);jdl()}
+$('#sv').onclick=async()=>{const s=readForm();if(!s.date){alert('تاریخ را وارد کنید');return}try{await put(s);await load()}catch(e){alert('ذخیره نشد: '+e.message);return}clearForm();toast('جلسه روی گوشی ذخیره شد ✓');show('list')};
+$('#cl').onclick=clearForm;
+
+/* ---------- فهرست جلسه‌ها ---------- */
+$('#qt').innerHTML='<option value="">همهٔ نوع‌ها</option>'+opt(TYPES);
+const txt=s=>JSON.stringify([s.drills,s.tips,s.good,s.improve,s.notes,s.home,s.ask,s.coach,s.place]).toLowerCase();
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),a=$('#qa').value,b=$('#qb').value,t=$('#qt').value;
+  const L=S.filter(s=>(!q||txt(s).includes(q))&&(!a||s.date>=a)&&(!b||s.date<=b)&&(!t||s.type===t));
+  $('#list').innerHTML=L.length?L.map(s=>`<div class="it" onclick="detail('${s.id}')"><b>${jd(s.date)}</b> <span class="tag">${esc(s.type)}</span>
+    <small>${s.dur?fa(s.dur)+' دقیقه · ':''}تلاش ${s.eff??'—'} · تمرکز ${s.focus??'—'} · عملکرد ${s.perf??'—'} · ${fa((s.tips||[]).length)} نکته · ${fa((s.drills||[]).length)} تمرین</small>
+    ${s.improve?`<div class="mu">برای بهتر شدن: ${esc(s.improve).slice(0,90)}</div>`:''}</div>`).join(''):'<p class="mu">هنوز جلسه‌ای ثبت نشده است.</p>'}
+['q','qa','qb','qt'].forEach(i=>$('#'+i).oninput=renderList);
+function detail(id){const s=S.find(x=>x.id===id);if(!s)return;
+  const L=(l,v)=>v?`<p><b>${l}:</b> ${esc(v).replace(/\n/g,'<br>')}</p>`:'';
+  $('#mb').innerHTML=`<div class="row noprint"><button class="pri" onclick="editS('${id}')">✏️ ویرایش</button><button onclick="dupS('${id}')">📋 کپی برای جلسهٔ جدید</button><button onclick="print()">🖨 چاپ</button><button class="dng" onclick="delS('${id}')">🗑 حذف</button><button onclick="closeM()" style="margin-inline-start:auto">بستن ✕</button></div>
+  <h2 style="color:var(--o)">${jd(s.date)} ${s.time?'· '+s.time:''}</h2><p><span class="tag">${esc(s.type)}</span>${s.dur?fa(s.dur)+' دقیقه ':''} ${s.place?'· '+esc(s.place):''} ${s.coach?'· مربی: '+esc(s.coach):''}</p>
+  <p>خواب: ${s.sleep??'—'} ساعت · انرژی: ${s.energy??'—'}/۵ · درد: ${esc(s.pain)} ${esc(s.painNote)}</p>
+  <h3>گرم‌کردن</h3><p>${(s.warm||[]).map(w=>`<span class="tag">${w}</span>`).join('')} ${s.wmin?fa(s.wmin)+' دقیقه':''}</p>${L('توضیح',s.wnotes)}
+  <h3>تمرین‌ها</h3>${(s.drills||[]).map(d=>`<p>• <span class="tag">${esc(d.cat)}</span><b>${esc(d.name)}</b> ${d.min?'· '+fa(d.min)+' دقیقه':''} ${d.att?'· '+fa(d.made||0)+' از '+fa(d.att)+' ('+fa((d.made||0)/d.att*100,0)+'٪)':''} ${d.notes?'<br><span class="mu">'+esc(d.notes)+'</span>':''}</p>`).join('')||'<p class="mu">—</p>'}
+  <h3>نکته‌های مربی</h3>${(s.tips||[]).map(t=>`<p>${t.star?'⭐':'•'} ${esc(t.text)} <span class="tag">${esc(t.tag)}</span></p>`).join('')||'<p class="mu">—</p>'}
+  <h3>ارزیابی</h3><p>تلاش ${s.eff??'—'}/۵ · تمرکز ${s.focus??'—'}/۵ · عملکرد ${s.perf??'—'}/۵ · سختی ${s.rpe??'—'}/۱۰</p>
+  ${L('خوب بود',s.good)}${L('باید بهتر شود',s.improve)}${L('سؤال برای مربی',s.ask)}${L('تمرین خانگی',s.home)+(s.home?`<p class="mu">${s.homeDone?'✓ انجام شد':'هنوز انجام نشده'}</p>`:'')}${L('هدف جلسهٔ بعد',s.next)}${L('سردکردن',s.cool)}${L('آب و تغذیه',s.water)}${L('یادداشت',s.notes)}`;
+  $('#modal').style.display='flex'}
+function dupS(id){closeM();const s={...S.find(x=>x.id===id)};fill(s);editing=null;$('#f_date').value=iso(new Date());$('#f_homeDone').checked=false;$('#em').textContent='کپی از جلسهٔ قبلی — تاریخ و جزئیات را اصلاح کنید';jdl();show('new')}
+const closeM=()=>$('#modal').style.display='none';
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+function editS(id){closeM();fill(S.find(x=>x.id===id));show('new')}
+async function delS(id){if(!confirm('این جلسه برای همیشه حذف شود؟'))return;try{await del(id);closeM();await load();toast('حذف شد')}catch(e){alert('حذف نشد: '+e.message)}}
+
+/* ---------- نکته‌های کلیدی ---------- */
+$('#tt').innerHTML='<option value="">همهٔ موضوع‌ها</option>'+opt(TAGS);
+const allTips=()=>S.flatMap(s=>(s.tips||[]).map(t=>({...t,date:s.date})));
+function renderTips(){
+  const q=$('#tq').value.trim(),t=$('#tt').value,st=$('#ts').checked;
+  const L=allTips().filter(x=>(!q||x.text.includes(q))&&(!t||x.tag===t)&&(!st||x.star));
+  $('#tl').innerHTML=L.length?`<div class="card">${L.map(x=>`<p>${x.star?'⭐':'•'} ${esc(x.text)} <span class="tag">${esc(x.tag)}</span><small class="mu">${jd(x.date,{day:'numeric',month:'long',year:'numeric'})}</small></p>`).join('')}</div>`:'<p class="mu">نکته‌ای پیدا نشد.</p>';
+  const P=S.filter(s=>s.home&&!s.homeDone);
+  $('#pend').innerHTML=P.length?P.map(s=>`<p>• ${esc(s.home)} <small class="mu">(${jd(s.date,{day:'numeric',month:'long'})})</small></p>`).join(''):'<p class="mu">همه انجام شده 👏</p>'}
+['tq','tt','ts'].forEach(i=>$('#'+i).oninput=renderTips);
+$('#rnd').onclick=()=>{const a=allTips();if(!a.length){toast('هنوز نکته‌ای ثبت نشده');return}const x=a[Math.floor(Math.random()*a.length)];$('#flash').innerHTML=`<div class="flash">${x.star?'⭐ ':''}${esc(x.text)}<br><small class="mu">${esc(x.tag)} · ${jd(x.date)}</small></div>`};
+
+/* ---------- گزارش هفتگی / ماهانه ---------- */
+let R={k:'week',off:0};
+function range(k,off){
+  const t=new Date();t.setHours(12,0,0,0);
+  if(k==='week'){const s=plus(t,-((t.getDay()+1)%7)+7*off);return[iso(s),iso(plus(s,6))]}   // هفته از شنبه
+  if(k==='month'){let s=plus(t,-(pj(t)[2]-1));for(let i=0;i<Math.abs(off);i++){s=off<0?plus(s,-1):plus(s,32);s=plus(s,-(pj(s)[2]-1))}
+    let e=plus(s,27);while(pj(e)[1]===pj(s)[1])e=plus(e,1);return[iso(s),iso(plus(e,-1))]}
+  return[$('#ra').value||'0000-01-01',$('#rb').value||'9999-12-31']}
+function stats(L){const dr=L.flatMap(s=>s.drills||[]),sh=dr.filter(d=>d.cat==='شوت'&&d.att>0),by={};
+  dr.forEach(d=>{if(d.min)by[d.cat]=(by[d.cat]||0)+d.min});const att=sum(sh.map(d=>d.att));
+  return{n:L.length,min:sum(L.map(s=>s.dur)),eff:avg(L.map(s=>s.eff)),focus:avg(L.map(s=>s.focus)),perf:avg(L.map(s=>s.perf)),rpe:avg(L.map(s=>s.rpe)),pct:att?sum(sh.map(d=>d.made))/att*100:null,by}}
+function line(cv,labels,series,max){
+  const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);c.font='11px Tahoma';c.direction='rtl';
+  const L=10,Rg=40,T=10,B=24,iw=w-L-Rg,ih=h-T-B,n=labels.length,X=i=>w-Rg-(n>1?i*iw/(n-1):iw/2),Y=v=>T+ih-v/max*ih;
+  c.strokeStyle='#e5e7eb';c.fillStyle='#6b7280';c.textAlign='left';
+  const ST=max<=10?max:4;for(let i=0;i<=ST;i++){const v=max*i/ST,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(w-Rg,y);c.stroke();c.fillText(fa(v,0),w-Rg+6,y+4)}
+  c.textAlign='center';labels.forEach((l,i)=>{if(n<=12||i%Math.ceil(n/12)===0)c.fillText(l,X(i),h-6)});
+  series.forEach(s=>{c.strokeStyle=s.color;c.fillStyle=s.color;c.lineWidth=2;c.beginPath();let st=false;
+    s.data.forEach((v,i)=>{if(v==null)return;const x=X(i),y=Y(v);if(!st){c.moveTo(x,y);st=true}else c.lineTo(x,y)});c.stroke();
+    s.data.forEach((v,i)=>{if(v!=null){c.beginPath();c.arc(X(i),Y(v),3.5,0,7);c.fill()}})})}
+function renderRep(){
+  $$('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===R.k));$('#cust').style.display=R.k==='custom'?'inline':'none';
+  const[a,b]=range(R.k,R.off),L=S.filter(s=>s.date>=a&&s.date<=b).sort((x,y)=>x.date.localeCompare(y.date)),cur=stats(L);
+  const[pa,pb]=R.k==='custom'?['','']:range(R.k,R.off-1),prev=R.k==='custom'?null:stats(S.filter(s=>s.date>=pa&&s.date<=pb));
+  const dlt=(c,p,inv)=>{if(p==null||c==null)return'';const d=c-p;if(Math.abs(d)<.05)return' <small class="mu">= قبلی</small>';return` <small class="${(d>0)!==!!inv?'up':'dn'}">${d>0?'▲':'▼'} ${fa(Math.abs(d))}</small>`};
+  const K=(v,l,x)=>`<div class="k"><b>${v==null?'—':fa(v)}${x||''}</b><span>${l}</span></div>`;
+  const P=prev||{};
+  let h=`<h2>${jd(a,{day:'numeric',month:'long'})} تا ${jd(b,{day:'numeric',month:'long',year:'numeric'})}</h2>`;
+  if(!L.length){$('#rep').innerHTML=h+'<p class="mu">در این بازه جلسه‌ای ثبت نشده است.</p>';return}
+  h+=`<div class="kp">${K(cur.n,'تعداد جلسه',dlt(cur.n,P.n))}${K(cur.min,'مجموع دقیقه',dlt(cur.min,P.min))}${K(cur.eff,'میانگین تلاش',dlt(cur.eff,P.eff))}${K(cur.focus,'میانگین تمرکز',dlt(cur.focus,P.focus))}${K(cur.perf,'میانگین عملکرد',dlt(cur.perf,P.perf))}${K(cur.rpe,'میانگین سختی',dlt(cur.rpe,P.rpe,1))}${K(cur.pct,'درصد موفقیت شوت','٪'+dlt(cur.pct,P.pct))}</div>`;
+  h+=`<div class="card"><h2>روند ارزیابی جلسه‌ها (از راست به چپ: قدیمی ← جدید)</h2><canvas id="cA"></canvas><div class="lg"><span><i style="background:#ea580c"></i>تلاش</span><span><i style="background:#2563eb"></i>تمرکز</span><span><i style="background:#16a34a"></i>عملکرد</span></div></div>`;
+  const shot=L.map(s=>{const d=(s.drills||[]).filter(x=>x.cat==='شوت'&&x.att>0),at=sum(d.map(x=>x.att));return at?sum(d.map(x=>x.made))/at*100:null});
+  if(shot.some(v=>v!=null))h+=`<div class="card"><h2>درصد موفقیت شوت در هر جلسه</h2><canvas id="cB"></canvas></div>`;
+  const mx=Math.max(1,...Object.values(cur.by));
+  h+=`<div class="card"><h2>زمان تمرین به تفکیک دسته (دقیقه)</h2>${Object.entries(cur.by).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${v/mx*60}%"></i><b>${fa(v)}</b></div>`).join('')||'<p class="mu">دقیقهٔ تمرین‌ها را وارد نکرده‌اید.</p>'}</div>`;
+  const tp=L.flatMap(s=>(s.tips||[]).map(t=>({...t,date:s.date}))).sort((x,y)=>(y.star?1:0)-(x.star?1:0));
+  h+=`<div class="card"><h2>نکته‌های مربی در این بازه (${fa(tp.length)})</h2>${tp.map(t=>`<p>${t.star?'⭐':'•'} ${esc(t.text)} <span class="tag">${esc(t.tag)}</span></p>`).join('')||'<p class="mu">—</p>'}</div>`;
+  const im=L.filter(s=>s.improve).map(s=>`<p>• ${esc(s.improve)} <small class="mu">(${jd(s.date,{day:'numeric',month:'long'})})</small></p>`).join('');
+  const hw=L.filter(s=>s.home),pn=L.filter(s=>s.pain&&s.pain!=='ندارد');
+  h+=`<div class="card"><h2>نقاط قابل بهبود</h2>${im||'<p class="mu">—</p>'}</div><div class="card"><h2>تمرین خانگی</h2><p>${fa(hw.filter(s=>s.homeDone).length)} از ${fa(hw.length)} مورد انجام شده است.</p>
+  ${pn.length?'<h3>درد و آسیب</h3>'+pn.map(s=>`<p>• ${jd(s.date,{day:'numeric',month:'long'})}: ${esc(s.pain)} ${esc(s.painNote)}</p>`).join(''):''}</div>`;
+  $('#rep').innerHTML=h;
+  const lb=L.map(s=>jd(s.date,{day:'numeric',month:'numeric'}));
+  line($('#cA'),lb,[{color:'#ea580c',data:L.map(s=>s.eff)},{color:'#2563eb',data:L.map(s=>s.focus)},{color:'#16a34a',data:L.map(s=>s.perf)}],5);
+  if($('#cB'))line($('#cB'),lb,[{color:'#ea580c',data:shot}],100)}
+$$('[data-k]').forEach(b=>b.onclick=()=>{R={k:b.dataset.k,off:0};renderRep()});
+$('#rp').onclick=()=>{R.off--;renderRep()};$('#rn').onclick=()=>{R.off=Math.min(0,R.off+1);renderRep()};
+$('#ra').oninput=$('#rb').oninput=renderRep;
+
+/* ---------- تب‌ها و شروع ---------- */
+const TABS=[['new','✏️ ثبت جلسه'],['list','📒 جلسه‌ها'],['tips','⭐ نکته‌های کلیدی'],['rep','📊 گزارش'],['db','💾 دیتابیس و پشتیبان']];
+$('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('');
+function show(t){$$('.sec').forEach(s=>s.classList.toggle('on',s.id==='p_'+t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='rep')renderRep();scrollTo(0,0)}
+$$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+(async()=>{
+  try{setPh();clearForm();await load();show('new');const lb=localStorage.getItem('bball.lastbk');if(S.length&&(!lb||(Date.now()-new Date(lb))/864e5>14))toast('یادآوری: نسخهٔ پشتیبان بگیرید (تب دیتابیس)')}
+  catch(e){alert('خطا: '+e.message);clearForm();show('new')}
+})();
+</script>
+</body>
+</html>
